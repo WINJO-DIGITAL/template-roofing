@@ -1,0 +1,16 @@
+# Ridgeline Roofing & Guttering (WINJO Digital Template Preview)
+
+> Example roofing and exterior specialist serving Lancashire and the North West of England. This is a WINJO Digital website template preview: the business name, contact details, projects and reviews are demonstration data only.
+
+## Key facts
+- Services: new pitched roofs (slate and tile), flat roofing (EPDM rubber and GRP fibreglass), emergency storm damage repairs, chimney and leadwork, fascias, soffits and guttering, dry ridge and moss prevention.
+- Free, no-obligation roof inspections with photo-backed drone and ladder survey reports.
+- Written fixed quotes with no pressure, before and after photo evidence, full public liability insurance, workmanship guarantee.
+- Demo phone: 01253 496004
+- Demo WhatsApp: 07700 900104
+
+## Areas covered (example)
+Blackpool, Lytham St Annes, Poulton-le-Fylde, Cleveleys, Thornton, Fleetwood, Kirkham, Preston, Lancaster, Morecambe, Chorley, Southport.
+
+## Pages
+- [Home](https://template-roofing.vercel.app/): services, roof issue triage and free inspection request, process, projects, reviews, areas, FAQ.
