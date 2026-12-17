@@ -12,9 +12,13 @@
   <meta property="og:title" content="Ridgeline Roofing &amp; Guttering | Free Roof Inspections">
   <meta property="og:description" content="Photo-backed roof inspection reports, written fixed quotes and storm damage response across Lancashire &amp; the North West.">
   <meta property="og:url" content="https://template-roofing-khaki.vercel.app/">
-  <meta property="og:image" content="https://template-roofing-khaki.vercel.app/assets/og-image.svg">
+  <meta property="og:image" content="https://template-roofing-khaki.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ridgeline Roofing &amp; Guttering — roof problems found, explained and fixed properly">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://template-roofing-khaki.vercel.app/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +33,7 @@
   "url": "https://template-roofing-khaki.vercel.app",
   "telephone": "+441253496004",
   "email": "hello@example.com",
-  "image": "https://template-roofing-khaki.vercel.app/assets/og-image.svg",
+  "image": "https://template-roofing-khaki.vercel.app/og-image.png",
   "priceRange": "££",
   "address": {
     "@type": "PostalAddress",
@@ -236,23 +240,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26323b"/><stop offset="1" stop-color="#1C242B"/></linearGradient>
-            <pattern id="slates" width="60" height="30" patternUnits="userSpaceOnUse" patternTransform="skewX(-8)">
-              <rect width="60" height="30" fill="#2b3741"/>
-              <path d="M0 29.5h60M0 0v30M30 0v15" stroke="#3a4854" stroke-width="1.5"/>
-            </pattern>
-          </defs>
-          <rect width="800" height="600" fill="url(#sky)"/>
-          <circle cx="660" cy="110" r="46" fill="#f5f4f0" opacity=".08"/>
-          <path d="M180 330 470 120l290 210v270H180z" fill="url(#slates)"/>
-          <path d="M160 345 470 105l310 240" fill="none" stroke="#C84B31" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-          <rect x="600" y="170" width="46" height="110" fill="#3b2a26"/><rect x="594" y="162" width="58" height="14" fill="#C84B31"/>
-          <rect x="180" y="470" width="580" height="14" fill="#12181D"/>
-          <rect x="300" y="500" width="70" height="60" fill="#12181D" opacity=".8"/>
-          <rect x="470" y="500" width="70" height="60" fill="#12181D" opacity=".8"/>
-        </svg>
+        <img id="hero-photo" src="/assets/images/slate-terraced-houses.jpg" alt="" width="1200" height="900" fetchpriority="high" decoding="async">
       </div>
       <div class="container hero-inner">
         <div class="hero-copy">
@@ -269,16 +257,9 @@
         <aside class="hero-card" aria-label="Inspection report example">
           <div class="report">
             <div class="report-head"><span class="report-dot"></span> Roof Inspection Report <span class="report-tag">Example</span></div>
-            <svg class="report-img" viewBox="0 0 320 170" role="img" aria-label="Illustration of a roof with a highlighted damaged area">
-              <rect width="320" height="170" fill="#2b3741"/>
-              <g stroke="#3d4c59" stroke-width="1.5">
-                <path d="M0 30h320M0 60h320M0 90h320M0 120h320M0 150h320"/>
-                <path d="M30 0v30M90 0v30M150 0v30M210 0v30M270 0v30M60 30v30M120 30v30M180 30v30M240 30v30M300 30v30M30 60v30M90 60v30M150 60v30M210 60v30M270 60v30M60 90v30M120 90v30M180 90v30M240 90v30M300 90v30M30 120v30M90 120v30M150 120v30M210 120v30M270 120v30"/>
-              </g>
-              <path d="M0 8h320" stroke="#C84B31" stroke-width="8"/>
-              <circle cx="196" cy="75" r="30" fill="none" stroke="#ffb199" stroke-width="3" stroke-dasharray="6 5"/>
-              <path d="M186 70l18 12M204 70l-18 12" stroke="#ffb199" stroke-width="3"/>
-            </svg>
+            <div class="report-media">
+              <img class="report-img" id="report-photo" src="/assets/images/roofer-laying-slate.jpg" alt="Roofer fitting new slates on a pitched roof" width="1400" height="1050" decoding="async">
+            </div>
             <ul class="report-list">
               <li><span class="ok">✓</span> Cracked tile near chimney — photo attached</li>
               <li><span class="ok">✓</span> Lead flashing lifted on left side</li>
@@ -355,6 +336,7 @@
             <fieldset class="triage-step" data-step="4" hidden>
               <legend>Where should we send your inspection booking?</legend>
               <div class="summary-box" id="triage-summary"></div>
+              <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input name="_hp" type="text" tabindex="-1" autocomplete="off"></label></div>
               <div class="form-grid">
                 <label>Your name<input name="name" type="text" autocomplete="name" required></label>
                 <label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
@@ -363,12 +345,13 @@
                 <label class="full">Anything else we should know? (optional)<textarea name="notes" rows="3"></textarea></label>
               </div>
               <p class="field-error" data-error hidden>Please add your name, phone number and postcode.</p>
-              <p class="privacy-note">Template preview: this form does not send anything to a server. Your request is prepared as a WhatsApp message for you to send.</p>
+              <p class="privacy-note">We'll only use your details to respond to your inspection request. You can also send it on WhatsApp or call us.</p>
             </fieldset>
 
             <div class="triage-step triage-done" data-step="5" hidden>
               <div class="done-icon" aria-hidden="true">✓</div>
-              <h3 tabindex="-1">Your inspection request is ready</h3>
+              <h3 tabindex="-1" id="done-title">Your inspection request has been sent</h3>
+              <p class="send-status" id="send-status" role="status" aria-live="polite"></p>
               <p id="done-reco"></p>
               <div class="summary-box" id="done-summary"></div>
               <div class="photo-prompt">
@@ -408,7 +391,7 @@
         <div class="section-head">
           <p class="eyebrow">Our work</p>
           <h2>Recent Roof Projects</h2>
-          <p class="small-note">Illustrative example projects for this template — replace with real before &amp; after photos.</p>
+          <p class="small-note">Example projects shown with royalty-free stock photography for this template — replace with the client's real before &amp; after photos.</p>
         </div>
         <div class="cards-grid projects-grid" id="projects-grid"></div>
       </div>

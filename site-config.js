@@ -56,6 +56,17 @@ window.SITE_CONFIG = {
     stickyBar: true
   },
 
+  /* ---- Photography (local files in assets/images) ------------------ */
+  images: {
+    hero: { src: "/assets/images/slate-terraced-houses.jpg", alt: "Row of British terraced houses with slate pitched roofs" },
+    report: { src: "/assets/images/roofer-laying-slate.jpg", alt: "Roofer fitting new slates on a pitched roof" }
+  },
+
+  /* ---- Enquiry endpoint ------------------------------------------ */
+  enquiry: {
+    endpoint: "/api/enquiry"
+  },
+
   /* ---- Hero ------------------------------------------------------- */
   hero: {
     eyebrow: "Roofing & Exterior Specialists · Lancashire & North West",
@@ -130,14 +141,14 @@ window.SITE_CONFIG = {
     { title: "Work & photo sign-off", text: "We complete the work, tidy up, and sign off with before and after photos and your guarantee." }
   ],
 
-  /* ---- Projects (illustrated cards — swap in real photos later) --- */
+  /* ---- Projects (photos from assets/images) ------------------------ */
   projects: [
-    { art: "slate", title: "Slate re-roof", place: "Lytham St Annes", tag: "New Pitched Roof", text: "Full strip and re-slate with new breathable membrane and dry ridge." },
-    { art: "flat", title: "Flat roof replacement", place: "Blackpool", tag: "EPDM", text: "Old felt replaced with a single-piece EPDM rubber membrane." },
-    { art: "chimney", title: "Chimney leadwork", place: "Poulton-le-Fylde", tag: "Chimney & Leadwork", text: "New lead flashing and repointed stack to cure damp in the bedroom." },
-    { art: "gutter", title: "Fascias & guttering", place: "Cleveleys", tag: "Exterior", text: "Rotten timber fascias replaced with low-maintenance uPVC." },
-    { art: "storm", title: "Storm damage repair", place: "Fleetwood", tag: "Emergency Repair", text: "Wind-lifted tiles re-fixed and ridge re-bedded after a winter storm." },
-    { art: "tile", title: "Tiled roof & dry verge", place: "Preston", tag: "New Pitched Roof", text: "Concrete tile roof with mechanically fixed dry verge system." }
+    { image: "/assets/images/slate-terraces-oxford.jpg", alt: "Victorian terraced houses with slate roofs and dormers", title: "Slate re-roof", place: "Lytham St Annes", tag: "New Pitched Roof", text: "Full strip and re-slate with new breathable membrane and dry ridge." },
+    { image: "/assets/images/roofer-laying-slate.jpg", alt: "Roofer fitting slates on a pitched roof", title: "Flat roof replacement", place: "Blackpool", tag: "EPDM", text: "Old felt replaced with a single-piece EPDM rubber membrane." },
+    { image: "/assets/images/slate-roofs-chimneys.jpg", alt: "Slate roofs with chimney stacks and dormer windows", title: "Chimney leadwork", place: "Poulton-le-Fylde", tag: "Chimney & Leadwork", text: "New lead flashing and repointed stack to cure damp in the bedroom." },
+    { image: "/assets/images/slate-terraced-houses.jpg", alt: "Terraced houses with slate roofs, chimneys and guttering", title: "Fascias & guttering", place: "Cleveleys", tag: "Exterior", text: "Rotten timber fascias replaced with low-maintenance uPVC." },
+    { image: "/assets/images/slate-roofs-chimneys.jpg", alt: "Pitched slate roofs and chimneys on a row of houses", title: "Storm damage repair", place: "Fleetwood", tag: "Emergency Repair", text: "Wind-lifted tiles re-fixed and ridge re-bedded after a winter storm." },
+    { image: "/assets/images/slate-terraces-oxford.jpg", alt: "Terraced houses with pitched slate roofs", title: "Tiled roof & dry verge", place: "Preston", tag: "New Pitched Roof", text: "Concrete tile roof with mechanically fixed dry verge system." }
   ],
 
   /* ---- Reviews (example data) ------------------------------------ */

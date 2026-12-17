@@ -48,6 +48,15 @@
   /* ---- Brand / title ---------------------------------------------- */
   var brand = C.brand || {};
 
+  /* ---- Photography ------------------------------------------------- */
+  var imgs = C.images || {};
+  function setImg(sel, cfg) {
+    var el = $(sel);
+    if (el && cfg && cfg.src) { el.src = cfg.src; if (cfg.alt != null && el.alt !== "") el.alt = cfg.alt; }
+  }
+  setImg("#hero-photo", imgs.hero);
+  setImg("#report-photo", imgs.report);
+
   /* ---- Hero points ------------------------------------------------ */
   var hp = $("#hero-points");
   if (hp) hp.innerHTML = ((C.hero || {}).points || []).map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
@@ -107,7 +116,7 @@
   }
   var prg = $("#projects-grid");
   if (prg) prg.innerHTML = (C.projects || []).map(function (p) {
-    return '<article class="project-card">' + projectArt(p.art) + '<div class="project-body"><span class="project-tag">' + esc(p.tag) + '</span><h3>' + esc(p.title) + '</h3>' +
+    return '<article class="project-card">' + (p.image ? '<img class="project-art" src="' + esc(p.image) + '" alt="' + esc(p.alt || p.title) + '" width="1200" height="900" decoding="async">' : projectArt(p.art)) + '<div class="project-body"><span class="project-tag">' + esc(p.tag) + '</span><h3>' + esc(p.title) + '</h3>' +
       '<p class="project-place">' + icon("pin") + esc(p.place) + '</p><p>' + esc(p.text) + '</p></div></article>';
   }).join("");
 
@@ -142,7 +151,7 @@
     "url": brand.url,
     "telephone": contact.phoneTel,
     "email": contact.email,
-    "image": (brand.url || "") + "/assets/og-image.svg",
+    "image": (brand.url || "") + "/og-image.png",
     "priceRange": "££",
     "address": { "@type": "PostalAddress", "addressLocality": contact.baseTown, "addressRegion": contact.addressRegion, "addressCountry": "GB" },
     "areaServed": towns.map(function (n) { return { "@type": "City", "name": n }; }),
@@ -228,8 +237,36 @@
         (d.email ? "\nEmail: " + d.email : "") + (d.notes ? "\nNotes: " + d.notes : "") +
         "\n\nI'll send photos of the problem here if I have them.";
       $("#done-whatsapp").setAttribute("href", waBase + "?text=" + encodeURIComponent(msg));
+      sendEnquiry({
+        name: d.name, phone: d.phone, postcode: d.postcode, email: d.email, notes: d.notes,
+        issue: labels.issue[state.issue] || "", roofType: labels.style[state.style] || "", urgency: labels.urgency[state.urgency] || "",
+        _hp: form.elements._hp ? form.elements._hp.value : "",
+        page: location.href
+      });
       show(5);
       var h = $(".triage-done h3"); if (h) h.focus();
+    }
+
+    function sendEnquiry(payload) {
+      var status = $("#send-status"), title = $("#done-title");
+      var endpoint = (C.enquiry || {}).endpoint || "/api/enquiry";
+      if (status) status.textContent = "Sending your request…";
+      if (title) title.textContent = "Sending your request…";
+      next.disabled = true;
+      fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok !== false, body: j }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error("send failed");
+          if (title) title.textContent = "Thanks — your inspection request has been sent";
+          if (status) status.textContent = res.body.mode === "demo"
+            ? "Demo mode: the email service isn't connected yet, so no email was sent. Use WhatsApp or call to get in touch."
+            : "We've received your details and will be in touch shortly. You can also send photos on WhatsApp.";
+        })
+        .catch(function () {
+          if (title) title.textContent = "Your inspection request is ready";
+          if (status) status.textContent = "Sorry, we couldn't send the form just now. Please send it on WhatsApp or call us using the buttons below.";
+        })
+        .then(function () { next.disabled = false; });
     }
 
     next.addEventListener("click", function () {
