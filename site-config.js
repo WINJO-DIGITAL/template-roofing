@@ -17,7 +17,7 @@ window.SITE_CONFIG = {
     tagline: "Roofing & Exterior Specialists",
     logoMark: "R",                 // letter used in the logo badge
     region: "Lancashire & North West",
-    url: "https://template-roofing.vercel.app"
+    url: "https://template-roofing-khaki.vercel.app"
   },
 
   /* ---- Contact ---------------------------------------------------- */

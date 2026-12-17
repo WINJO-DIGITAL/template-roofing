@@ -2,7 +2,7 @@
 
 A fast, static, best-practice website template for UK roofing and exterior businesses, built by WINJO Digital. No build step, no frameworks.
 
-**Live preview:** https://template-roofing.vercel.app
+**Live preview:** https://template-roofing-khaki.vercel.app
 
 The demo brand **Ridgeline Roofing & Guttering** is example data. Phone `01253 496004` and WhatsApp `07700 900104` are placeholder demonstration numbers.
 

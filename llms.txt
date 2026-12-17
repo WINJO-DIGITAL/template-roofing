@@ -13,4 +13,4 @@
 Blackpool, Lytham St Annes, Poulton-le-Fylde, Cleveleys, Thornton, Fleetwood, Kirkham, Preston, Lancaster, Morecambe, Chorley, Southport.
 
 ## Pages
-- [Home](https://template-roofing.vercel.app/): services, roof issue triage and free inspection request, process, projects, reviews, areas, FAQ.
+- [Home](https://template-roofing-khaki.vercel.app/): services, roof issue triage and free inspection request, process, projects, reviews, areas, FAQ.

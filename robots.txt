@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://template-roofing.vercel.app/sitemap.xml
+Sitemap: https://template-roofing-khaki.vercel.app/sitemap.xml
